@@ -1,14 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: #e0e0e0;
-  background-color: #0f172a;
-
+  --bg-dark: #222222;
+  --bg-mobile-blue: #0056b3;
+  --bg-mobile-light: #e4f2f7;
+  --text-blue: #004a8b;
+  --text-gray: #9baab5;
   font-synthetic: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -19,120 +17,146 @@ body {
   margin: 0;
   display: flex;
   place-items: center;
+  justify-content: center;
   min-width: 320px;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  background-attachment: fixed;
+  background-color: var(--bg-dark);
 }
 
 #app {
   width: 100%;
   height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 1rem;
-  box-sizing: border-box;
 }
 
-.chat-container {
+.mobile-container {
   width: 100%;
-  max-width: 480px; /* Mobile first maximum width */
-  height: 100%;
-  max-height: 800px;
+  max-width: 420px; /* Limits width on desktop so it looks like a mobile app */
+  height: 100vh;
+  background-color: var(--bg-mobile-blue);
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 28px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
 }
 
-.chat-header {
-  padding: 2.5rem 1.5rem 1.5rem;
-  text-align: center;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+.app-header {
+  height: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background-color: var(--bg-mobile-blue);
+  color: white;
+  margin-bottom: 4px;
 }
 
-.logo-container {
-  display: inline-flex;
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
   color: white;
-  margin-bottom: 1.25rem;
-  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
-  transform: rotate(-5deg);
-  transition: transform 0.3s ease;
 }
 
-.logo-container:hover {
-  transform: rotate(0deg) scale(1.05);
+.icon-btn svg {
+  opacity: 0.9;
 }
 
-.chat-header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: -0.025em;
-}
-
-.chat-body {
+.app-body {
   flex: 1;
-  padding: 2rem 1.5rem;
+  background-color: var(--bg-mobile-light);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-state {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-.welcome-card {
-  background: rgba(15, 23, 42, 0.4);
-  border-radius: 20px;
-  padding: 2rem;
-  text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 2px 4px 0 rgba(255, 255, 255, 0.05);
-}
-
-.welcome-card h2 {
-  font-size: 1.25rem;
+  color: var(--text-blue);
   font-weight: 500;
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-  color: #f8fafc;
 }
 
-.welcome-card p {
-  color: #94a3b8;
-  font-size: 0.95rem;
-  margin-bottom: 0;
-  line-height: 1.6;
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(0, 74, 139, 0.2);
+  border-top: 4px solid var(--text-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
 }
 
-/* Ensure the widget floats above properly on mobile */
-#Microsoft_Omnichannel_LCWidget {
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Force the widget to fill the wrapper with margins */
+div[id^="lcw"], #live-chat-widget, .lcw-widget {
+  position: fixed !important;
+  top: 80px !important; /* 64px header + 16px top margin */
+  bottom: 16px !important; /* 16px bottom margin */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: calc(100% - 32px) !important; /* 16px side margins */
+  max-width: 388px !important; /* 420 - 32 */
+  height: auto !important; /* stretch to bottom */
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+  border-radius: 16px !important;
   z-index: 9999 !important;
+  background: var(--bg-mobile-light) !important;
+}
+
+div[id^="lcw"] iframe, #live-chat-widget iframe, .lcw-widget iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  border-radius: 16px !important;
+}
+
+/* Hide the toggle button if Telia still tries to render it */
+.lcw-widget-button, div[id^="lcw-button"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 @media (max-width: 480px) {
-  #app {
-    padding: 0;
+  .mobile-container {
+    max-width: 100%;
+    height: 100vh;
   }
-  
-  .chat-container {
-    border-radius: 0;
-    border: none;
-    max-height: 100vh;
+  div[id^="lcw"], #live-chat-widget, .lcw-widget {
+    max-width: 100% !important;
   }
 }
